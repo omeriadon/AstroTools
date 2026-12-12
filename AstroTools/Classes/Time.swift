@@ -24,47 +24,39 @@
 
 import Foundation
 
-public struct Time: Identifiable
-{
-    public var seconds:     Int
-    public var description: String
-    {
+public struct Time: Identifiable {
+    public var seconds: Int
+    public var description: String {
         let minutes = self.seconds / 60
         let seconds = self.seconds % 60
 
         let minutesLabel = minutes > 1 ? "minutes" : "minute"
         let secondsLabel = seconds > 1 ? "seconds" : "second"
 
-        if minutes == 0
-        {
-            return "\( seconds ) \( secondsLabel )"
-        }
-        else if seconds == 0
-        {
-            return "\( minutes ) \( minutesLabel )"
-        }
-        else
-        {
-            return "\( minutes ) \( minutesLabel ) \( seconds ) \( secondsLabel )"
+        if minutes == 0 {
+            return "\(seconds) \(secondsLabel)"
+        } else if seconds == 0 {
+            return "\(minutes) \(minutesLabel)"
+        } else {
+            return "\(minutes) \(minutesLabel) \(seconds) \(secondsLabel)"
         }
     }
 
-    public var id: String
-    {
-        self.description
+    public var id: String {
+        description
     }
 
-    public static let all: [ Time ] = [
-        Time( seconds: 1 ),
-        Time( seconds: 2 ),
-        Time( seconds: 5 ),
-        Time( seconds: 10 ),
-        Time( seconds: 20 ),
-        Time( seconds: 30 ),
-        Time( seconds: 60 ),
-        Time( seconds: 120 ),
-        Time( seconds: 180 ),
-        Time( seconds: 240 ),
-        Time( seconds: 300 ),
+    public static let all: [Time] = [
+        Time(seconds: 1),
+        Time(seconds: 2),
+        Time(seconds: 5),
+        Time(seconds: 10),
+        Time(seconds: 20),
+        Time(seconds: 30),
+        Time(seconds: 60),
+        Time(seconds: 120),
+        Time(seconds: 180),
+        Time(seconds: 240),
+        Time(seconds: 300),
     ]
 }

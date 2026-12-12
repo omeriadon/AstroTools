@@ -24,29 +24,22 @@
 
 import SwiftUI
 
-public struct BarlowMenu: View
-{
-    public var action: ( Barlow ) -> Void
+public struct BarlowMenu: View {
+    public var action: (Barlow) -> Void
 
-    public var body: some View
-    {
-        Menu( "Choose...", systemImage: "magnifyingglass" )
-        {
-            ForEach( Barlow.all )
-            {
+    public var body: some View {
+        Menu("Choose...", systemImage: "magnifyingglass") {
+            ForEach(Barlow.all) {
                 barlow in
-
-                Button( barlow.description, action: { self.action( barlow ) } )
+                Button(barlow.description, action: { self.action(barlow) })
             }
         }
-        .frame( maxWidth: 120 )
+        .frame(maxWidth: 120)
     }
 }
 
-#Preview
-{
-    BarlowMenu
-    {
+#Preview {
+    BarlowMenu {
         _ in
     }
     .padding()

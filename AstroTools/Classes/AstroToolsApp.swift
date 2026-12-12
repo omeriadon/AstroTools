@@ -25,40 +25,32 @@
 import SwiftUI
 
 @main
-public struct AstroToolsApp: App
-{
-    @Environment( \.openWindow ) private var openWindow
+public struct AstroToolsApp: App {
+    @Environment(\.openWindow) private var openWindow
 
     public init()
     {}
 
-    public var body: some Scene
-    {
-        WindowGroup
-        {
+    public var body: some Scene {
+        WindowGroup {
             ContentView()
         }
-        .windowStyle( .hiddenTitleBar )
-        .commands
-        {
-            CommandGroup( replacing: CommandGroupPlacement.appInfo )
-            {
+        .windowStyle(.hiddenTitleBar)
+        .commands {
+            CommandGroup(replacing: CommandGroupPlacement.appInfo) {
                 Button(
-                    action:
-                    {
-                        openWindow( id: "AboutWindow" )
+                    action: {
+                        openWindow(id: "AboutWindow")
                     }
-                )
-                {
-                    Text( "About AstroTools..." )
+                ) {
+                    Text("About AstroTools...")
                 }
             }
         }
-        Window( "About AstroTools", id: "AboutWindow" )
-        {
+        Window("About AstroTools", id: "AboutWindow") {
             AboutView().padding().fixedSize()
         }
-        .windowStyle( .hiddenTitleBar )
-        .windowResizability( .contentSize )
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
     }
 }

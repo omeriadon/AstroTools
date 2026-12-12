@@ -24,29 +24,22 @@
 
 import SwiftUI
 
-public struct TimeMenu: View
-{
-    public var action: ( Time ) -> Void
+public struct TimeMenu: View {
+    public var action: (Time) -> Void
 
-    public var body: some View
-    {
-        Menu( "Choose...", systemImage: "clock" )
-        {
-            ForEach( Time.all )
-            {
+    public var body: some View {
+        Menu("Choose...", systemImage: "clock") {
+            ForEach(Time.all) {
                 time in
-
-                Button( "\( time.description )", action: { self.action( time ) } )
+                Button("\(time.description)", action: { self.action(time) })
             }
         }
-        .frame( maxWidth: 120 )
+        .frame(maxWidth: 120)
     }
 }
 
-#Preview
-{
-    TimeMenu
-    {
+#Preview {
+    TimeMenu {
         _ in
     }
     .padding()

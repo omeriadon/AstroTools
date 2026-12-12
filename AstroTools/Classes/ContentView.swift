@@ -24,24 +24,20 @@
 
 import SwiftUI
 
-public struct ContentView: View
-{
-    public var body: some View
-    {
-        VStack
-        {
+public struct ContentView: View {
+    public var body: some View {
+        VStack {
             HFRToArcSecondsView()
-            Divider().padding( .vertical )
+            Divider().padding(.vertical)
             ExposureView()
-            Divider().padding( .vertical )
+            Divider().padding(.vertical)
             MagnificationView()
         }
         .padding()
-        .frame( minWidth: 600 )
+        .frame(minWidth: 600)
     }
 }
 
-#Preview
-{
+#Preview {
     ContentView()
 }

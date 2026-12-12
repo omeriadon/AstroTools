@@ -24,10 +24,8 @@
 
 import SwiftUI
 
-public struct SamplingView: View
-{
-    public enum Seing
-    {
+public struct SamplingView: View {
+    public enum Seing {
         case exceptional
         case good
         case ok
@@ -35,112 +33,86 @@ public struct SamplingView: View
         case veryPoor
     }
 
-    public enum Sampling
-    {
+    public enum Sampling {
         case over
         case good
         case under
     }
 
-    public var seing:      Seing
+    public var seing: Seing
     public var resolution: Double
 
-    private var range: ( min: Double, max: Double )
-    {
-        switch self.seing
-        {
-            case .exceptional: return ( 0.00, 0.50 )
-            case .good:        return ( 0.33, 1.00 )
-            case .ok:          return ( 0.67, 2.00 )
-            case .poor:        return ( 1.33, 2.50 )
-            case .veryPoor:    return ( 1.67, Double.greatestFiniteMagnitude )
+    private var range: (min: Double, max: Double) {
+        switch seing {
+        case .exceptional: return (0.00, 0.50)
+        case .good: return (0.33, 1.00)
+        case .ok: return (0.67, 2.00)
+        case .poor: return (1.33, 2.50)
+        case .veryPoor: return (1.67, Double.greatestFiniteMagnitude)
         }
     }
 
-    private var sampling: Sampling
-    {
-        if self.resolution < self.range.min
-        {
+    private var sampling: Sampling {
+        if resolution < range.min {
             return .over
-        }
-        else if self.resolution > self.range.max
-        {
+        } else if resolution > range.max {
             return .under
-        }
-        else
-        {
+        } else {
             return .good
         }
     }
 
-    private var label: String
-    {
-        switch self.sampling
-        {
-            case .over:  return "Over-Sampled"
-            case .good:  return "Good"
-            case .under: return "Under-Sampled"
+    private var label: String {
+        switch sampling {
+        case .over: return "Over-Sampled"
+        case .good: return "Good"
+        case .under: return "Under-Sampled"
         }
     }
 
-    private var description: String
-    {
-        if self.seing == .veryPoor
-        {
-            return String( format: "%.02f - ...", self.range.min )
-        }
-        else
-        {
-            return String( format: "%.02f - %.02f", self.range.min, self.range.max )
+    private var description: String {
+        if seing == .veryPoor {
+            return String(format: "%.02f - ...", range.min)
+        } else {
+            return String(format: "%.02f - %.02f", range.min, range.max)
         }
     }
 
-    private var icon: String
-    {
-        switch self.sampling
-        {
-            case .over:  return "arrow.up.circle.fill"
-            case .good:  return "checkmark.circle.fill"
-            case .under: return "arrow.down.circle.fill"
+    private var icon: String {
+        switch sampling {
+        case .over: return "arrow.up.circle.fill"
+        case .good: return "checkmark.circle.fill"
+        case .under: return "arrow.down.circle.fill"
         }
     }
 
-    private var color: Color
-    {
-        switch self.sampling
-        {
-            case .over:  return .orange
-            case .good:  return .green
-            case .under: return .orange
+    private var color: Color {
+        switch sampling {
+        case .over: return .orange
+        case .good: return .green
+        case .under: return .orange
         }
     }
 
-    public var body: some View
-    {
-        if self.resolution > 0
-        {
-            HStack( alignment: .center )
-            {
-                Image( systemName: self.icon ).foregroundColor( self.color )
-                Text( self.label ).foregroundStyle( self.color )
-                Text( self.description ).foregroundStyle( .secondary ).font( .footnote )
+    public var body: some View {
+        if resolution > 0 {
+            HStack(alignment: .center) {
+                Image(systemName: self.icon).foregroundColor(self.color)
+                Text(self.label).foregroundStyle(self.color)
+                Text(self.description).foregroundStyle(.secondary).font(.footnote)
             }
-        }
-        else
-        {
-            Text( "--" )
+        } else {
+            Text("--")
         }
     }
 }
 
-#Preview
-{
-    VStack( alignment: .leading )
-    {
-        SamplingView( seing: .ok, resolution: 3.0 )
-        SamplingView( seing: .ok, resolution: 1.5 )
-        SamplingView( seing: .ok, resolution: 0.5 )
-        SamplingView( seing: .ok, resolution: 0.0 )
+#Preview {
+    VStack(alignment: .leading) {
+        SamplingView(seing: .ok, resolution: 3.0)
+        SamplingView(seing: .ok, resolution: 1.5)
+        SamplingView(seing: .ok, resolution: 0.5)
+        SamplingView(seing: .ok, resolution: 0.0)
     }
     .padding()
 }

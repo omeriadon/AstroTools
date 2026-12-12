@@ -24,21 +24,19 @@
 
 import Foundation
 
-public struct Camera: Identifiable
-{
-    public var brand:     String
-    public var name:      String
+public struct Camera: Identifiable {
+    public var brand: String
+    public var name: String
     public var pixelSize: Double
 
-    public var id: String
-    {
-        "\( self.brand ).\( self.name )"
+    public var id: String {
+        "\(brand).\(name)"
     }
 
-    public static let all: [ Camera ] = [
-        Camera( brand: "Canon", name: "EOS R7",        pixelSize: 3.2 ),
-        Camera( brand: "ZWO",   name: "ASI585MC Pro",  pixelSize: 2.9 ),
-        Camera( brand: "ZWO",   name: "ASI678MM",      pixelSize: 2 ),
-        Camera( brand: "ZWO",   name: "ASI220MM Mini", pixelSize: 4 ),
+    public static let all: [Camera] = [
+        Camera(brand: "Canon", name: "EOS R7", pixelSize: 3.2),
+        Camera(brand: "ZWO", name: "ASI585MC Pro", pixelSize: 2.9),
+        Camera(brand: "ZWO", name: "ASI678MM", pixelSize: 2),
+        Camera(brand: "ZWO", name: "ASI220MM Mini", pixelSize: 4),
     ]
 }

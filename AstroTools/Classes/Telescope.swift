@@ -24,27 +24,24 @@
 
 import Foundation
 
-public struct Telescope: Identifiable
-{
-    public var brand:       String
-    public var name:        String
-    public var aperture:    Double
+public struct Telescope: Identifiable {
+    public var brand: String
+    public var name: String
+    public var aperture: Double
     public var focalLength: Double
 
-    public var focalRatio: Double
-    {
-        self.focalLength / self.aperture
+    public var focalRatio: Double {
+        focalLength / aperture
     }
 
-    public var id: String
-    {
-        "\( self.brand ).\( self.name )"
+    public var id: String {
+        "\(brand).\(name)"
     }
 
-    public static let all: [ Telescope ] = [
-        Telescope( brand: "Celestron", name: "NexStar Evolution 6",                       aperture: 150, focalLength: 1500 ),
-        Telescope( brand: "Celestron", name: "NexStar Evolution 6 + 0.63 Reducer",        aperture: 150, focalLength: 1500 * 0.63 ),
-        Telescope( brand: "Celestron", name: "NexStar Evolution 6 + Starizona HyperStar", aperture: 150, focalLength: 300 ),
-        Telescope( brand: "Lunt",      name: "60mm Universal Telescope",                  aperture: 60,  focalLength: 420 ),
+    public static let all: [Telescope] = [
+        Telescope(brand: "Celestron", name: "NexStar Evolution 6", aperture: 150, focalLength: 1500),
+        Telescope(brand: "Celestron", name: "NexStar Evolution 6 + 0.63 Reducer", aperture: 150, focalLength: 1500 * 0.63),
+        Telescope(brand: "Celestron", name: "NexStar Evolution 6 + Starizona HyperStar", aperture: 150, focalLength: 300),
+        Telescope(brand: "Lunt", name: "60mm Universal Telescope", aperture: 60, focalLength: 420),
     ]
 }

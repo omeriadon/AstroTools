@@ -24,29 +24,22 @@
 
 import SwiftUI
 
-public struct TelescopeMenu: View
-{
-    public var action: ( Telescope ) -> Void
+public struct TelescopeMenu: View {
+    public var action: (Telescope) -> Void
 
-    public var body: some View
-    {
-        Menu( "Choose...", systemImage: "dot.scope" )
-        {
-            ForEach( Telescope.all )
-            {
+    public var body: some View {
+        Menu("Choose...", systemImage: "dot.scope") {
+            ForEach(Telescope.all) {
                 telescope in
-
-                Button( "\( telescope.brand ) - \( telescope.name )", action: { self.action( telescope ) } )
+                Button("\(telescope.brand) - \(telescope.name)", action: { self.action(telescope) })
             }
         }
-        .frame( maxWidth: 120 )
+        .frame(maxWidth: 120)
     }
 }
 
-#Preview
-{
-    TelescopeMenu
-    {
+#Preview {
+    TelescopeMenu {
         _ in
     }
     .padding()

@@ -24,28 +24,24 @@
 
 import Foundation
 
-public struct Barlow: Identifiable
-{
+public struct Barlow: Identifiable {
     public var magnification: Int
 
-    public var description: String
-    {
-        if self.magnification == 0
-        {
+    public var description: String {
+        if magnification == 0 {
             return "None"
         }
 
-        return "\( self.magnification )x Barlow"
+        return "\(magnification)x Barlow"
     }
 
-    public var id: String
-    {
-        self.description
+    public var id: String {
+        description
     }
 
-    public static let all: [ Barlow ] = [
-        Barlow( magnification: 0 ),
-        Barlow( magnification: 2 ),
-        Barlow( magnification: 3 ),
+    public static let all: [Barlow] = [
+        Barlow(magnification: 0),
+        Barlow(magnification: 2),
+        Barlow(magnification: 3),
     ]
 }

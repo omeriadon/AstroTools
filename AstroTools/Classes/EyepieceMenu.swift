@@ -24,29 +24,22 @@
 
 import SwiftUI
 
-public struct EyepieceMenu: View
-{
-    public var action: ( Eyepiece ) -> Void
+public struct EyepieceMenu: View {
+    public var action: (Eyepiece) -> Void
 
-    public var body: some View
-    {
-        Menu( "Choose...", systemImage: "eyeglasses" )
-        {
-            ForEach( Eyepiece.all )
-            {
+    public var body: some View {
+        Menu("Choose...", systemImage: "eyeglasses") {
+            ForEach(Eyepiece.all) {
                 eyepiece in
-
-                Button( "\( eyepiece.brand ) - \( eyepiece.name ) - \( eyepiece.focalLength )mm", action: { self.action( eyepiece ) } )
+                Button("\(eyepiece.brand) - \(eyepiece.name) - \(eyepiece.focalLength)mm", action: { self.action(eyepiece) })
             }
         }
-        .frame( maxWidth: 120 )
+        .frame(maxWidth: 120)
     }
 }
 
-#Preview
-{
-    EyepieceMenu
-    {
+#Preview {
+    EyepieceMenu {
         _ in
     }
     .padding()

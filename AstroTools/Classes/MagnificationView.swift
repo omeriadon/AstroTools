@@ -24,130 +24,107 @@
 
 import SwiftUI
 
-public struct MagnificationView: View
-{
-    @State private var aperture:            Double = 0
-    @State private var focalLength:         Double = 0
+public struct MagnificationView: View {
+    @State private var aperture: Double = 0
+    @State private var focalLength: Double = 0
     @State private var eyepieceFocalLength: Double = 0
     @State private var eyepieceFieldOfView: Double = 0
-    @State private var barlow:              Double = 0
+    @State private var barlow: Double = 0
 
-    private var maximumMagnification: String
-    {
-        guard self.aperture > 0
-        else
-        {
+    private var maximumMagnification: String {
+        guard aperture > 0
+        else {
             return "--"
         }
 
-        return String( format: "%.02f", min( 350, 2.5 * self.aperture ) )
+        return String(format: "%.02f", min(350, 2.5 * aperture))
     }
 
-    private var magnification: String
-    {
-        guard self.focalLength > 0, self.eyepieceFocalLength > 0
-        else
-        {
+    private var magnification: String {
+        guard focalLength > 0, eyepieceFocalLength > 0
+        else {
             return "--"
         }
 
-        let magnification = self.barlow > 0 ? self.focalLength / ( self.eyepieceFocalLength / self.barlow ) : self.focalLength / self.eyepieceFocalLength
+        let magnification = barlow > 0 ? focalLength / (eyepieceFocalLength / barlow) : focalLength / eyepieceFocalLength
 
-        return String( format: "%.02f", magnification )
+        return String(format: "%.02f", magnification)
     }
 
-    private var fieldOfView: String
-    {
-        guard self.eyepieceFocalLength > 0, self.eyepieceFieldOfView > 0, self.focalLength > 0
-        else
-        {
+    private var fieldOfView: String {
+        guard self.eyepieceFocalLength > 0, eyepieceFieldOfView > 0, focalLength > 0
+        else {
             return "--"
         }
 
-        let eyepieceFocalLength = self.barlow > 0 ? self.eyepieceFocalLength / self.barlow : self.eyepieceFocalLength
+        let eyepieceFocalLength = barlow > 0 ? self.eyepieceFocalLength / barlow : self.eyepieceFocalLength
 
-        return String( format: "%.02f°", self.eyepieceFieldOfView / ( self.focalLength / eyepieceFocalLength ) )
+        return String(format: "%.02f°", eyepieceFieldOfView / (focalLength / eyepieceFocalLength))
     }
 
-    public var body: some View
-    {
-        VStack( alignment: .leading )
-        {
-            HStack
-            {
-                Image( systemName: "magnifyingglass" )
-                Text( "Magnification" ).font( .title )
+    public var body: some View {
+        VStack(alignment: .leading) {
+            HStack {
+                Image(systemName: "magnifyingglass")
+                Text("Magnification").font(.title)
             }
-            Grid( alignment: .leading )
-            {
-                GridRow
-                {
-                    Text( "Focal Length:" ).foregroundStyle( .secondary )
-                    TextField( "", value: $focalLength, format: .number ).textFieldStyle( .roundedBorder )
-                    TelescopeMenu()
-                    {
+            Grid(alignment: .leading) {
+                GridRow {
+                    Text("Focal Length:").foregroundStyle(.secondary)
+                    TextField("", value: $focalLength, format: .number).textFieldStyle(.roundedBorder)
+                    TelescopeMenu {
                         self.focalLength = $0.focalLength
-                        self.aperture    = $0.aperture
+                        self.aperture = $0.aperture
                     }
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Aperture:" ).foregroundStyle( .secondary )
-                    TextField( "", value: $aperture, format: .number ).textFieldStyle( .roundedBorder )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Aperture:").foregroundStyle(.secondary)
+                    TextField("", value: $aperture, format: .number).textFieldStyle(.roundedBorder)
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Maximum Magnification:" ).foregroundStyle( .secondary )
-                    Text( self.maximumMagnification )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Maximum Magnification:").foregroundStyle(.secondary)
+                    Text(self.maximumMagnification)
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Eyepiece Focal Length:" ).foregroundStyle( .secondary )
-                    TextField( "", value: $eyepieceFocalLength, format: .number ).textFieldStyle( .roundedBorder )
-                    EyepieceMenu()
-                    {
-                        self.eyepieceFocalLength = Double( $0.focalLength )
-                        self.eyepieceFieldOfView = Double( $0.fieldOfView )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Eyepiece Focal Length:").foregroundStyle(.secondary)
+                    TextField("", value: $eyepieceFocalLength, format: .number).textFieldStyle(.roundedBorder)
+                    EyepieceMenu {
+                        self.eyepieceFocalLength = Double($0.focalLength)
+                        self.eyepieceFieldOfView = Double($0.fieldOfView)
                     }
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Eyepiece Field of View:" ).foregroundStyle( .secondary )
-                    TextField( "", value: $eyepieceFieldOfView, format: .number ).textFieldStyle( .roundedBorder )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Eyepiece Field of View:").foregroundStyle(.secondary)
+                    TextField("", value: $eyepieceFieldOfView, format: .number).textFieldStyle(.roundedBorder)
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Barlow:" ).foregroundStyle( .secondary )
-                    TextField( "", value: $barlow, format: .number ).textFieldStyle( .roundedBorder )
-                    BarlowMenu()
-                    {
-                        self.barlow = Double( $0.magnification )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Barlow:").foregroundStyle(.secondary)
+                    TextField("", value: $barlow, format: .number).textFieldStyle(.roundedBorder)
+                    BarlowMenu {
+                        self.barlow = Double($0.magnification)
                     }
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Magnification:" ).foregroundStyle( .secondary )
-                    Text( self.magnification )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Magnification:").foregroundStyle(.secondary)
+                    Text(self.magnification)
                 }
-                .frame( minHeight: 20 )
-                GridRow
-                {
-                    Text( "Field of View:" ).foregroundStyle( .secondary )
-                    Text( self.fieldOfView )
+                .frame(minHeight: 20)
+                GridRow {
+                    Text("Field of View:").foregroundStyle(.secondary)
+                    Text(self.fieldOfView)
                 }
-                .frame( minHeight: 20 )
+                .frame(minHeight: 20)
             }
         }
     }
 }
 
-#Preview
-{
+#Preview {
     MagnificationView().padding()
 }

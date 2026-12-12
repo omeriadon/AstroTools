@@ -24,29 +24,22 @@
 
 import SwiftUI
 
-public struct CameraMenu: View
-{
-    public var action: ( Camera ) -> Void
+public struct CameraMenu: View {
+    public var action: (Camera) -> Void
 
-    public var body: some View
-    {
-        Menu( "Choose...", systemImage: "camera.fill" )
-        {
-            ForEach( Camera.all )
-            {
+    public var body: some View {
+        Menu("Choose...", systemImage: "camera.fill") {
+            ForEach(Camera.all) {
                 camera in
-
-                Button( "\( camera.brand ) - \( camera.name )", action: { self.action( camera ) } )
+                Button("\(camera.brand) - \(camera.name)", action: { self.action(camera) })
             }
         }
-        .frame( maxWidth: 120 )
+        .frame(maxWidth: 120)
     }
 }
 
-#Preview
-{
-    CameraMenu
-    {
+#Preview {
+    CameraMenu {
         _ in
     }
     .padding()
